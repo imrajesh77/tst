@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="productPageTitle">Product Details - TST Technologies</title>
+    <meta name="description" content="Detailed information about a specific TST Technologies product, including features, specifications, and related solutions.">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="top-bar bg-dark text-white py-2">
+            <div class="container d-flex justify-content-end">
+                <p class="mb-0 small">Email: info@tsttech.com <span class="mx-2">|</span> Phone: +1 (555) 123-4567</p>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-4 text-dark" href="index.html">TST Technologies</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="clients.html">Clients</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Product Details Hero Section -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                      <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                      <li class="breadcrumb-item"><a href="products.html">Products</a></li>
+                      <li class="breadcrumb-item active" aria-current="page" id="breadcrumbProductName">Product Name</li>
+                    </ol>
+                </nav>
+                <div class="row g-5">
+                    <div class="col-lg-6">
+                        <div class="product-main-image rounded shadow-sm mb-3">
+                            <img id="productMainImage" src="https://via.placeholder.com/800x600/0096a6/ffffff?text=Loading+Product" class="img-fluid rounded" alt="Product Main Image">
+                        </div>
+                        <div id="productThumbnails" class="d-flex flex-wrap gap-2 justify-content-center">
+                            <!-- Thumbnails loaded by JS -->
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h1 class="display-5 fw-bold text-primary mb-3" id="productTitle">Loading Product...</h1>
+                        <p class="lead text-dark" id="productShortDescription">Short description loading...</p>
+                        <hr class="my-4">
+                        <div class="mb-4">
+                            <h3 class="h4 fw-bold">Detailed Description</h3>
+                            <div id="productDetailedDescription">
+                                <!-- Detailed description loaded by JS -->
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="h4 fw-bold">Specifications</h3>
+                            <table class="table table-striped table-bordered rounded shadow-sm" id="productSpecificationsTable">
+                                <tbody id="productSpecifications">
+                                    <!-- Specifications loaded by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="fs-4 fw-bold text-secondary" id="productPrice">Price: Contact for Quote</p>
+                        <button type="button" class="btn btn-primary btn-lg rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#requestQuoteModal">
+                            <i class="bi bi-chat-dots-fill me-2"></i> Request Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Products Section -->
+        <section class="related-products section-padding bg-light">
+            <div class="container">
+                <h2 class="text-center display-5 fw-bold mb-5">Related Products</h2>
+                <div id="relatedProductGrid" class="row g-4">
+                    <!-- Related products loaded by JS -->
+                </div>
+                <div id="noRelatedProductsMessage" class="col-12 text-center py-5 d-none">
+                    <p class="lead text-muted">No related products found.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold mb-3">TST Technologies</h3>
+                    <p class="text-white-50">Leading the way in biometric security, RFID, access control, and inspection systems. Your trusted partner for a secure future.</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold mb-3">Quick Links</h3>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="products.html" class="text-white-50 text-decoration-none">Products</a></li>
+                        <li><a href="clients.html" class="text-white-50 text-decoration-none">Clients</a></li>
+                        <li><a href="contact.html" class="text-white-50 text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="h5 fw-bold mb-3">Contact Us</h3>
+                    <p class="text-white-50 mb-1">123 Security Avenue, Tech City, ST 12345</p>
+                    <p class="text-white-50 mb-1">Email: info@tsttech.com</p>
+                    <p class="text-white-50 mb-1">Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4 mb-3">
+            <div class="text-center text-white-50">
+                <p class="mb-0">&copy; 2023 TST Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Request Quote Modal -->
+    <div class="modal fade" id="requestQuoteModal" tabindex="-1" aria-labelledby="requestQuoteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded shadow-lg">
+                <div class="modal-header bg-teal text-white border-0 rounded-top">
+                    <h5 class="modal-title fw-bold" id="requestQuoteModalLabel">Request a Quote</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted">Fill out the form below to get a personalized quote for <strong id="modalProductName">this product</strong>.</p>
+                    <form>
+                        <div class="mb-3">
+                            <label for="quoteName" class="form-label">Your Name</label>
+                            <input type="text" class="form-control rounded-sm" id="quoteName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quoteEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control rounded-sm" id="quoteEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quoteCompany" class="form-label">Company Name</label>
+                            <input type="text" class="form-control rounded-sm" id="quoteCompany">
+                        </div>
+                        <div class="mb-3">
+                            <label for="quoteMessage" class="form-label">Your Message</label>
+                            <textarea class="form-control rounded-sm" id="quoteMessage" rows="4" placeholder="Tell us more about your requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill mt-3">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <!-- Include products data -->
+    <script src="js/products.js"></script>
+    <!-- Include template rendering functions -->
+    <script src="js/templates.js"></script>
+    <!-- Main JavaScript for page logic and modal -->
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+/* Base Styles */
+:root {
+    --primary-color: #0096a6; /* Teal */
+    --secondary-color: #222222; /* Dark Gray */
+    --light-color: #ffffff; /* White */
+    --text-color: #333333; /* Slightly lighter than secondary for readability */
+    --light-gray-bg: #f8f9fa; /* Bootstrap's light background */
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-medium: 0 8px 20px rgba(0, 0, 0, 0.12);
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #007a86; /* Slightly darker teal on hover */
+    text-decoration: none;
+}
+
+/* Re-apply Bootstrap container, but ensure consistent padding */
+.container {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Utility Classes */
+.bg-teal {
+    background-color: var(--primary-color) !important;
+}
+
+.bg-dark {
+    background-color: var(--secondary-color) !important;
+}
+
+.bg-light {
+    background-color: var(--light-gray-bg) !important;
+}
+
+.text-white {
+    color: var(--light-color) !important;
+}
+
+.text-dark {
+    color: var(--secondary-color) !important;
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-light) !important;
+}
+
+.shadow {
+    box-shadow: var(--shadow-medium) !important;
+}
+
+.rounded {
+    border-radius: var(--border-radius-sm) !important;
+}
+
+.rounded-pill {
+    border-radius: 50rem !important; /* Bootstrap's default */
+}
+
+.section-padding {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    border-width: 2px;
+    transition: all 0.3s ease;
+    border-radius: var(--border-radius-sm);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.btn-primary:hover {
+    background-color: #007a86; /* Darker teal */
+    border-color: #007a86;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-light {
+    background-color: var(--light-color);
+    border-color: var(--light-color);
+    color: var(--primary-color);
+}
+
+.btn-light:hover {
+    background-color: #f0f0f0;
+    border-color: #f0f0f0;
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-outline-dark {
+    color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-outline-light {
+    color: var(--light-color);
+    border-color: var(--light-color);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--light-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Header & Navigation */
+.top-bar {
+    font-size: 0.85rem;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding: 0.5rem 0;
+}
+
+.top-bar p {
+    margin-bottom: 0;
+}
+
+.main-nav .navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: 700;
+    font-size: 1.8rem; /* Larger logo text */
+}
+
+.main-nav .nav-link {
+    color: var(--secondary-color);
+    font-weight: 500;
+    padding: 0.5rem 1rem; /* Adjust padding for nav links */
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.main-nav .nav-link:hover,
+.main-nav .nav-link.active {
+    color: var(--primary-color);
+}
+
+.main-nav .nav-link.active::after {
+    content: '';
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+/* Hero Banner */
+.hero-banner {
+    min-height: 70vh; /* Make hero taller */
+    background: linear-gradient(rgba(0, 150, 166, 0.8), rgba(0, 150, 166, 0.8)), url('https://via.placeholder.com/1920x1080/0096a6/ffffff?text=Background+Security+Tech') center center / cover no-repeat;
+    display: flex; /* Ensure content is vertically centered */
+    align-items: center;
+    justify-content: center;
+    color: var(--light-color);
+    text-align: center;
+    padding: 6rem 0;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1); /* Subtle inner shadow */
+}
+
+.hero-banner h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--light-color); /* Ensure heading is white */
+}
+
+.hero-banner p {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* About Us Snippet */
+.about-snippet img {
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-medium);
+}
+
+.about-snippet h2 {
+    color: var(--primary-color);
+}
+
+/* Why Choose Us */
+.why-choose-us h2 {
+    margin-bottom: 3rem;
+}
+
+.why-choose-us .feature-item {
+    padding: 2rem;
+    background-color: var(--light-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%; /* Ensure equal height */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.why-choose-us .feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.why-choose-us .feature-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    padding: 10px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-light);
+}
+
+.why-choose-us .feature-item h3 {
+    font-size: 1.4rem;
+    margin-top: 0;
+    color: var(--secondary-color);
+}
+
+/* Client Logos Carousel */
+.client-logos h2 {
+    margin-bottom: 3rem;
+}
+
+/* Custom styles for Bootstrap carousel controls for better visibility */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    padding: 1.5rem; /* Larger touch area */
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-control-prev-icon:hover,
+.carousel-control-next-icon:hover {
+    opacity: 1;
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 5%; /* Make controls thinner */
+}
+
+.client-logos .carousel-item img {
+    filter: grayscale(80%); /* Subtle grayscale for logos */
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.client-logos .carousel-item img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+/* Product Preview Grid */
+.product-preview h2 {
+    margin-bottom: 3rem;
+}
+
+.product-card {
+    display: block; /* Make the whole card clickable */
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%; /* Ensure equal height */
+}
+
+.product-card .card {
+    border-radius: var(--border-radius-md);
+    overflow: hidden; /* Ensures image rounded corners */
+    box-shadow: var(--shadow-light);
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px; /* Fixed height for product images */
+    object-fit: cover;
+    border-top-left-radius: var(--border-radius-md);
+    border-top-right-radius: var(--border-radius-md);
+}
+
+.product-card .card-body {
+    padding: 1.5rem;
+}
+
+.product-card h3 {
+    color: var(--primary-color); /* Product title in teal */
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-card p {
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Testimonials */
+.testimonials h2 {
+    margin-bottom: 3rem;
+}
+
+.testimonial-card {
+    background-color: var(--light-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-light);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-card footer {
+    margin-top: auto; /* Push footer to bottom */
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Let's Work Together CTA */
+.contact-cta {
+    padding: 5rem 0;
+    text-align: center;
+    background: linear-gradient(rgba(0, 150, 166, 0.9), rgba(0, 150, 166, 0.9)), url('https://via.placeholder.com/1920x600/0096a6/ffffff?text=Teamwork+Background') center center / cover no-repeat;
+    color: var(--light-color);
+    box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-cta h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--light-color);
+    margin-bottom: 1.5rem;
+}
+
+.contact-cta p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2.5rem auto;
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+    padding: 3rem 0;
+    font-size: 0.9rem;
+}
+
+.main-footer h3 {
+    color: var(--light-color);
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem;
+}
+
+.main-footer ul {
+    padding: 0;
+    list-style: none;
+}
+
+.main-footer ul li {
+    margin-bottom: 0.7rem;
+}
+
+.main-footer ul li a {
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s ease;
+}
+
+.main-footer ul li a:hover {
+    color: var(--primary-color);
+}
+
+.main-footer p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+}
+
+.main-footer .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive Design */
+
+/* Small devices (mobile-first is default) */
+@media (max-width: 767.98px) {
+    .navbar-brand {
+        font-size: 1.5rem !important;
+    }
+    .hero-banner h1 {
+        font-size: 2.2rem;
+    }
+    .hero-banner p {
+        font-size: 1rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+    h3 {
+        font-size: 1.3rem;
+    }
+    .about-snippet .about-image {
+        margin-top: 2rem;
+    }
+    .why-choose-us .feature-item,
+    .product-card .card,
+    .testimonial-card {
+        margin-bottom: 1.5rem; /* Add spacing between cards on mobile */
+    }
+    .client-logos .carousel-item .row > div {
+        flex: 0 0 50%; /* Show 2 logos per row on mobile */
+        max-width: 50%;
+    }
+    .carousel-control-prev, .carousel-control-next {
+        top: 35%; /* Adjust control position */
+    }
+    .contact-cta h2 {
+        font-size: 2rem;
+    }
+    .contact-cta p {
+        font-size: 1rem;
+    }
+    .main-footer .footer-grid > div {
+        margin-bottom: 2rem;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    .section-padding {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+    .hero-banner h1 {
+        font-size: 3.5rem;
+    }
+    .hero-banner p {
+        font-size: 1.3rem;
+    }
+    .about-snippet .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+    .about-snippet .about-text {
+        order: 1;
+    }
+    .about-snippet .about-image {
+        order: 2;
+    }
+    .why-choose-us .features-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    .client-logos .carousel-item .row > div {
+        flex: 0 0 33.333%; /* Show 3 logos per row on medium */
+        max-width: 33.333%;
+    }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+    h1 { font-size: 3.8rem; }
+    h2 { font-size: 2.8rem; }
+    h3 { font-size: 1.8rem; }
+    .hero-banner {
+        min-height: 80vh;
+        padding: 8rem 0;
+    }
+    .hero-banner h1 {
+        font-size: 4rem;
+    }
+    .hero-banner p {
+        font-size: 1.5rem;
+    }
+    .section-padding {
+        padding-top: 6rem;
+        padding-bottom: 6rem;
+    }
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .testimonial-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .client-logos .carousel-item .row > div {
+        flex: 0 0 20%; /* Show 5 logos per row on large */
+        max-width: 20%;
+    }
+    .contact-cta h2 {
+        font-size: 3rem;
+    }
+}
